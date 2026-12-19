@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="微信小微开发者可在浏览器本地核对小程序 AI 评测集格式、数量、标签与版本分差，导出复测清单。由 Captain 独立制作。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>小程序 AI 评测复核台 · Captain</title>
+<style>
+:root{--ink:#123c37;--sub:#526d66;--bg:#f5f5ee;--line:#d6dfd9;--ogr:#bb481a;--green:#156853}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);margin:0;font:15px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}a{color:var(--green);text-underline-offset:4px}button,label.file,input,select,textarea{font:inherit;color:inherit}button,label.file,select{cursor:pointer}input,textarea,select{width:100%;padding:10px 12px;background:#f9faf7;border:1px solid #b8c9c1;border-radius:8px;min-width:0}input:focus,textarea:focus,button:focus-visible,select:focus{outline:3px solid #ef9b57;outline-offset:2px}button,.file{background:white;border:1px solid #bdcec7;border-radius:8px;padding:8px 14px;font-weight:600}button:hover,.file:hover{border-color:#0a7058;background:#e5f1eb}button.pri{background:#145d4e;color:#fff;border-color:#145d4e}button.pri:hover{background:#0f483d}main,header{max-width:1190px;margin:auto;padding:0 30px}header,.row,.between,.tabs,.refs{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.between{justify-content:space-between}header{padding-top:24px;padding-bottom:19px;border-bottom:1px solid var(--line)}.brand{font:bold 15px ui-monospace,monospace;letter-spacing:1.3px;display:inline-flex;align-items:center;gap:11px}.icon{width:27px;display:inline-flex;justify-content:center;background:#165f51;color:#fff;letter-spacing:0;line-height:27px;border-radius:7px;font:bold 21px/27px system-ui}.tiny,.desc,small{font-size:13px;color:var(--sub)}.tiny{letter-spacing:.5px}.dot{color:#07875d}.kicker{color:var(--ogr);font-size:12px;font-weight:700;letter-spacing:1.4px}h1,h2,h3,p{margin:0}h1{font-weight:750;letter-spacing:-1px;font-size:clamp(27px,4vw,45px);line-height:1.2;margin:24px 0 8px}h2{font-size:19px}p{line-height:1.75}.lede{color:var(--sub)}.tabs{margin:24px 0 17px;gap:6px}.tabs button{padding:10px 17px;border-radius:24px;color:var(--sub);background:transparent;border-color:transparent}.tabs button[aria-pressed=true]{background:var(--ink);color:white}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:18px;align-items:start}.sheet{padding:23px;background:#fff;border-radius:16px;border:1px solid var(--line);min-width:0}.sheet>.row{margin:12px 0}.field{display:block;margin-top:14px;font-size:14px;font-weight:600}.field select,.field input{margin-top:6px;font-weight:400}textarea{display:block;height:173px;resize:vertical;font:13px/1.7 ui-monospace,Menlo,monospace;margin:8px 0 8px;tab-size:2;overflow:auto}.smallbtn{font-size:13px;padding:6px 10px}.sep{border-top:1px solid var(--line);margin:19px 0}.scores{display:grid;grid-template-columns:1.2fr 1fr 1fr .75fr;gap:9px;align-items:center;font-size:14px;margin:12px 0}.scores input{padding:7px}.scores span:last-child{text-align:right}.down{color:var(--ogr);font-weight:bold}.up{color:var(--green);font-weight:bold}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:18px 0}.tile{background:#edf4f1;border-radius:10px;padding:11px 14px}.tile strong{font-size:29px;display:block;font-variant-numeric:tabular-nums;line-height:1.3}.tile span{color:var(--sub);font-size:13px}.verdict{font-weight:700;font-size:22px;margin:9px 0 2px;line-height:1.48}.flag{border-left:3px solid #7ea499;padding:8px 12px;margin:12px 0;background:#f3f8f5;overflow-wrap:anywhere;font-size:14px}.flag b{display:block;margin-bottom:2px}.flag.warn{border-color:#e68b49;background:#fff6ea}.flag.bad{border-color:#be4c22;background:#fff1ea}.flag.bad b,.flag.warn b,.warntext{color:#a53c13}.flag.ok{border-color:#218968}.label{font:600 12px/1.6 system-ui,sans-serif;color:#176c5d;background:#e9f3ed;padding:4px 9px;border-radius:6px}.label.mine{background:#f8ebda;color:#9d4415}.foot{margin:20px 0 32px;padding:16px 0;border-top:1px solid var(--line);font-size:13px;color:var(--sub)}.refs{gap:8px 15px;margin:8px 0}.check{display:flex;align-items:start;gap:7px;margin:10px 0;font-size:14px}.check input{width:16px;height:16px;flex:none;margin-top:4px}.scoretip{font-size:13px;color:var(--sub);border-top:1px solid var(--line);padding-top:10px}summary{cursor:pointer;color:var(--green);font-weight:600}details p{margin:8px 0}.message{min-height:22px;font-size:13px;color:#a24319}#paste{height:69px}#result{min-height:310px}#save{font-size:13px}#state{max-width:100%}button:disabled{opacity:.5;cursor:default}[hidden]{display:none!important}
+@media(max-width:770px){main,header{padding-left:16px;padding-right:16px}.grid{grid-template-columns:1fr}.sheet{padding:17px}header{padding-top:16px;padding-bottom:12px}.tiny{font-size:12px}.tabs button{padding:8px 11px;font-size:14px}.tabs{margin:17px 0 13px}.scores{gap:6px;font-size:13px}.scores input{padding:6px;width:100%;font-size:16px}.tile{padding:10px}.tile strong{font-size:24px}.refs{gap:8px 12px}.tile span{font-size:12px}}
+@media print{header,button,.file,.tabs,.message,#entry,.foot{display:none!important}.grid{display:block}body{background:#fff}.sheet{border:0}.flag{break-inside:avoid}}
+#entry .row{margin:15px 0 9px}.tile{min-width:0}.tile strong{font-size:clamp(18px,4vw,27px);overflow-wrap:anywhere}.flag,.desc,.tile{word-break:normal;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header><div class="brand"><span class="icon">C</span>CAPTAIN / LAB</div><span class="tiny"><span class="dot">●</span> 离线处理　·　无上传　·　2026.12.19</span></header>
+<main>
+<h1>小程序 AI 评测复核台</h1>
+<p class="lede">给接入微信小微的开发团队。先查评测集，再对比两次报告，带着待办去复测。无需登录，文件留在本机。</p>
+<nav class="tabs" aria-label="核对范围"><button id="tab0" aria-pressed="true">01　评测集预检</button><button id="tab1" aria-pressed="false">02　版本与分数</button></nav>
+<div class="grid">
+<section class="sheet" id="entry">
+<div id="files">
+<div class="between"><h2>评测用例</h2><span class="label" id="origin">虚构演示</span></div>
+<label class="field">评测方式<select id="kind"><option value="submit">提交微信团队评测</option><option value="self">开发者自测</option></select></label>
+<label class="field">平台要求的未注册场景<select id="reg"><option value="unknown">尚未确认，先检查标签</option><option value="private">需要，且涉及用户私有数据</option><option value="common">需要，其他适用小程序</option><option value="no">平台未要求</option></select></label>
+<div class="row"><button class="pri smallbtn" id="choose">读取本地 JSON</button><input type="file" hidden id="pick" accept=".json,application/json"><button class="smallbtn" id="demo">加载示例</button><button id="erase" class="smallbtn">清空输入</button></div>
+<label for="raw" class="desc">也可以粘贴评测文件，最多 2 MiB。只读本页内存。</label>
+<textarea id="raw" placeholder='{"cases":[{"intent":"查询本周订单"}]}' spellcheck="false" autocomplete="off"></textarea>
+<p class="desc">支持 cases 和可选的 entities。报告只列序号与问题，省去文件名、用户请求和业务数据。</p>
+<details style="margin-top:12px"><summary>怎样复现官方示例？</summary><p class="desc">从下方微信文档下载官方 JSON，选「读取本地 JSON」。截至 12 月 19 日，这份示例包含 12 条用例，适合参考格式。文件里第 8 条的标签与文档两处写法各不相同。请保留副本，通过平台预检确认。</p></details>
+</div>
+<div id="scoring" hidden>
+<div class="between"><h2>两份报告</h2><span class="label" id="scoreOrigin">空白表格</span></div>
+<label class="field">本次阶段<select id="phase"><option value="first">微信首次评测 / AppID 离场后重返</option><option value="self">开发者自测</option><option value="later">微信非首次评测</option><option value="restore">单项 SKILL 离场后恢复</option></select></label>
+<p class="desc" style="margin-top:10px">按原报告录入 0–100 分。上次可留空。最后一行只比较同一项技能，不填时保留未知。</p>
+<div class="scores" id="fields"><small>指标</small><small>上次</small><small>本次</small><small>分差</small></div>
+<div class="row"><button class="smallbtn" id="contrast">演示 · 综合分争议</button><button class="smallbtn" id="skill">演示 · 单项回落</button><button class="smallbtn pri" id="reset">新建空表</button></div>
+<p class="desc" id="readOnly" hidden>演示中的分数只读。选「新建空表」后再填写自己的报告。</p>
+<label class="check"><input type="checkbox" id="comparable">两次评测方式、环境、用例集和模型一致</label>
+<label class="check"><input type="checkbox" id="reupload">体验版评测后，待发布代码重传或改动过</label>
+<p class="scoretip">只录入同一次测评的原始分数。微信对同一版本多次首次评测取综合最高的一份，不可拼接各项最高分。CLI 完成只说明报告已生成。</p>
+</div>
+</section>
+<section class="sheet" id="result"><div class="between"><span class="kicker">CHECKLIST / 核对结果</span><button id="save">下载复核清单 ↓</button></div><div id="panel" aria-live="polite"></div><div id="message" class="message" role="status"></div>
+<details id="feedback"><summary>试完了？留一句复测结果</summary>
+<p>在 ima 搜索 <b>Build with AI</b>，在《AI工程实战｜案例与验收模板》评论。也可以在 <span id="issue">GitHub 项目 po-et/xiaowei-check 的 Issues</span> 反馈。</p>
+<p class="desc">只需写下「自有项目或示例 / 发现了什么 / 平台复测是否一致」。不方便公开的内容请省略。不要粘贴原始文件、清单、标识符或截图。这里不会自动发送任何内容。</p>
+</details></section>
+</div>
+<footer class="foot">
+<p>独立辅助工具，未接入微信后台。不能代替平台预检、评测、代码审核或实际灰度结果。仅在主动打开外部来源时离开本页。</p>
+<p>Captain · v0.1　文件清单省略业务原文。分数清单会保留录入的分数，请留在团队内部。</p>
+<div class="refs" id="refs"></div>
+</footer>
+</main>
+<script id="rules">
+"use strict";
+const METRICS=["综合评分","服务交付","交互体验","性能质量","场景覆盖","单项 SKILL"];
+const MIN=[80,80,80,80,60,80];
+function report(){
+ const flags=[];
+ return {flags,tiles:[],title:"",desc:"",add(type,title,detail){flags.push({type,title,detail})}};
+}
+const nonempty=x=>typeof x==="string"&&x.trim()!=="";
+const object=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);
+const shown=a=>a.slice(0,8).join("、")+(a.length>8?" 等 "+a.length+" 条":"");
+function inspect(raw,kind,reg){
+ const r=report(),formal=kind==="submit";
+ const invalid=m=>{r.title="请先检查输入";r.add("bad","评测文件未读入",m);return r};
+ if(!raw.trim())return invalid("请粘贴 JSON，或选择本地文件。不会上传。");
+ if(new TextEncoder().encode(raw).length>2097152)return invalid("超出本工具的 2 MiB 上限。请在本地检查文件。");
+ let d;try{d=JSON.parse(raw.replace(/^\uFEFF/,""))}catch{return invalid("无法解析 JSON。请确认使用 UTF-8、双引号，且没有注释或多余逗号。")}
+ if(!object(d)||!Array.isArray(d.cases))return invalid("根对象应有 cases 数组。请勿将评分报告当作评测文件。");
+ const total=d.cases.length;
+ if(total>100)return invalid("共有 "+total+" 条。自测与提交评测均最多 100 条。请按核心业务选择代表性用例。");
+ const wrong=[],unknown=[],repeat=[],ambiguous=[],legacy=[],seen=new Set();
+ let neg=0,unreg=0,priv=0,pub=0,time=0,loc=0;
+ const mains=["negative","unregistered","location","time","relative-time","absolute-time"];
+ const labels=["public_service","public_data","product_service"];
+ d.cases.forEach((x,j)=>{
+  const id=j+1;
+  if(!object(x)||!nonempty(x.intent)){wrong.push(id);return}
+  const t=x.tags===undefined?[]:x.tags;
+  if(!Array.isArray(t)||t.some(v=>!nonempty(v))||t.length!==new Set(t).size){wrong.push(id);return}
+  const primary=t.filter(z=>mains.includes(z)),types=t.filter(z=>labels.includes(z)||z==="private_data");
+  if(primary.length>1||types.length!==(primary[0]==="unregistered"?1:0)){wrong.push(id);return}
+  if(types.length+primary.length<t.length){unknown.push(id);return}
+  const a=x.intent.trim().replace(/\s+/g," ");
+  if(seen.has(a))repeat.push(id);seen.add(a);
+  if(t.includes("negative"))neg++;
+  if(t.includes("unregistered")){
+    unreg++;
+    if(t.includes("private_data"))priv++;
+    else {pub++;ambiguous.push(id+" 条（"+types[0]+"）")}
+  }
+  if(t.includes("location"))loc++;
+  if(t.includes("time"))time++;
+  if(t.includes("relative-time")||t.includes("absolute-time")){legacy.push(id);time++}
+ });
+ const valid=total-wrong.length-unknown.length, pos=valid-neg;
+ r.tiles=[[total,"总条数"],[pos,"正例候选"],[neg,"负例标签"]];
+ if(wrong.length)r.add("bad","需修正第 "+shown(wrong)+" 条","检查 intent 是否为非空文本，tags 是否为字符串数组。主标签至多一个，未注册场景须再配一个类型标签。异常行不计入正负例。");
+ if(unknown.length)r.add("warn","未识别第 "+shown(unknown)+" 条的标签","这些行未计入正负例。请对照最新官方字段定义。");
+ if(d.entities!==undefined){
+  if(!Array.isArray(d.entities))r.add("bad","entities 应为数组","不涉及业务对象时可以省略该字段。");
+  else{
+   const bad=[],src=[],types=[];
+   const toolName=s=>nonempty(s)&&!/[\s/:?#]/.test(s);
+   d.entities.forEach((e,i)=>{
+    if(!object(e)||!nonempty(e.type)||e.content==null||(typeof e.content==="string"&&!e.content.trim())||(Array.isArray(e.content)&&!e.content.length)||(object(e.content)&&!Object.keys(e.content).length)){bad.push(i+1);return}
+    if(!/^[A-Za-z][A-Za-z0-9_-]*$/.test(e.type))types.push(i+1);
+    if(e.source!==undefined&&!(toolName(e.source)||Array.isArray(e.source)&&e.source.length>0&&e.source.every(toolName)))src.push(i+1);
+   });
+   if(bad.length)r.add("bad","实体第 "+shown(bad)+" 项","请填写 type 和 content。");
+   if(types.length)r.add("warn","实体类型待核","第 "+shown(types)+" 项建议使用一个英文单词描述类别。");
+   if(src.length)r.add("warn","实体来源待核","第 "+shown(src)+" 项请对照 mcp.json 检查工具名。");
+  }
+ }
+ const aim=formal?[[total,50,100,"总量"],[pos,40,92,"正例"],[neg,8,10,"负例"]]:[[total,1,100,"总量"]];
+ const gaps=aim.filter(([v,lo,hi])=>v<lo||v>hi).map(([v,lo,hi,name])=>name+(v<lo?"少 "+(lo-v):"多 "+(v-hi))+" 条");
+ if(gaps.length){
+  const targetNeg=Math.max(8,neg),targetPos=Math.max(40,50-targetNeg,pos);
+  const help=formal&&total===valid&&targetNeg<=10&&targetPos<=92&&targetPos+targetNeg<=100?"一种补齐方式为新增 "+(targetPos-pos)+" 条正例、"+(targetNeg-neg)+" 条负例。仍需覆盖两类负例并检查语义。":"先修正异常行再计数，分项差额不能和总量差额相加。";
+  r.add("bad",gaps.join("，"),formal?"微信评测需 50–100 条，正例 40–92，负例 8–10。"+help:"开发者自测需 1–100 条。");
+ }
+ else r.add("ok","当前数量在范围内",formal?"请再确认负例包含业务状态与输入质量两类。":"自测建议从 20 条起步。提交微信团队时另有数量和质量要求。");
+ if(unreg>2)r.add("bad","未注册场景超过 2 条","按评测文件的原始条数计算，保留最多两条。");
+ if(reg==="private"&&(!priv||!pub))r.add("warn","未注册场景待补齐","涉及私有数据且平台要求测评时，需私有查询、公开搜索或推荐各一条。");
+ if(reg==="common"&&!unreg)r.add("warn","未注册场景待补齐","按所选要求，至少补一条未注册用例。");
+ if(ambiguous.length)r.add("warn","公开服务标签有三种写法","第 "+shown(ambiguous)+"。官方字段表用 public_service，第 3 节用 public_data，示例文件用 product_service。此处只作候选，保留原值，到微信工具预检后再决定。");
+ if(time>0||loc>0)r.add("note","按平台要求核实时间和位置","只有平台要求时才适用。时间已标 "+time+" 条，需至少 4 条有效意图且覆盖 8 类表达。位置已标 "+loc+" 条，需至少 3 条有效意图且覆盖 3 类位置维度。实际有效性由平台判定。");
+ if(legacy.length)r.add("warn","旧时间标签","第 "+shown(legacy)+" 条。旧格式仍可识别，新用例建议统一用 time。");
+ if(repeat.length)r.add("warn","内容相同的请求","第 "+shown(repeat)+" 条与前面重复。请确认是否需要不同的测试上下文。");
+ r.title=r.flags.some(x=>x.type==="bad")?"有项目需要修改":r.flags.some(x=>x.type==="warn")?"有项目需要核实":"基础项暂未发现异常";
+ r.desc=(formal?"提交微信团队":"开发者自测")+" · 未注册 "+unreg+" 条，位置 "+loc+" 条，时间 "+time+" 条。正例候选含可识别的非负例，平台可能按语义和场景另行计数。";
+ r.add("note","还要去平台核验","正例接口覆盖率至少 85%，复杂用例占比至少 30%。多样性、负例分类、行业流程和位置、时间等适用条件需由平台检查。本页不预测审核结果。");
+ return r;
+}
+function reviewScores(current,prev,phase,same,reuploaded){
+ const r=report(),has=x=>Number.isFinite(x)&&x>=0&&x<=100,good=i=>has(current[i])&&current[i]>=MIN[i];
+ if([...current,...prev].some(x=>x!==null&&!has(x))){r.title="分值需要校正";r.add("bad","请录入 0 至 100 之间的数值","缺少的分数可留空。");return r}
+ const keys=phase==="restore"?[0,5]:phase==="first"?[1,2,3,4,0]:[1,2,3,4];
+ const miss=keys.filter(i=>!has(current[i])),low=keys.filter(i=>has(current[i])&&!good(i)),fall=[];
+ const fmt=x=>Number(x.toFixed(3));
+ for(let i=0;i<6;i++)if(has(prev[i])&&has(current[i])&&prev[i]>current[i])fall.push(METRICS[i]+" ↓ "+fmt(prev[i]-current[i]));
+ const score=i=>has(current[i])?current[i]:"—";
+ const pairs=current.filter((v,i)=>has(v)&&has(prev[i])).length;
+ r.tiles=[[score(0),"综合评分"],[score(5),"单项技能"],[pairs?fall.length+"/"+pairs:"—","下降项 / 可比项"]];
+ r.desc=({first:"首次评测",restore:"单项恢复",self:"开发者自测",later:"非首次评测"})[phase]+" · 仅核对录入分值。实际状态以微信公众平台为准。";
+ if(reuploaded)r.add("bad","请重新评测实际发布版本","体验版代码重传或改动后，原报告不能直接用于该版本上线。下列分析仅供定位。");
+ const onlyTotal=low.length===1&&low[0]===0&&phase==="first"&&!miss.length;
+ if(miss.length)r.add("warn","缺少 "+miss.map(i=>METRICS[i]).join("、"),"请从同一份评分报告补齐。不能把空白当作零分，也不要自行反推加权分。");
+ if(phase==="first"){
+  const low4=low.filter(i=>i!==0),missing4=miss.filter(i=>i!==0);
+  r.add(low4.length?"bad":missing4.length?"warn":"ok","报告四项 · "+(low4.length?"有低分":missing4.length?"信息不全":"均达到分数线"),"服务交付、交互体验、性能质量各需 80，场景覆盖需 60。12 月 14 日《评测报告说明》将综合分排除在首次通过判定之外。");
+  r.add(good(0)?"ok":"warn","上线指引 · "+(good(0)?"综合达到 80":has(current[0])?"综合低于 80":"综合待核"),"11 月 24 日《上线须知》另列综合至少 80。两处文字不同，须以后台实际评测和生效状态核实。");
+ }else if(phase==="restore"){
+  r.add(low.length?"bad":miss.length?"warn":"ok","单项 SKILL 恢复条件","仅在该项已离场、准备重新上线时使用。对应版本微信评测综合与该项均需至少 80 分，还须发布该版本。AppID 整体离场请走首次评测。");
+ }else r.add("note","仅作版本诊断","自测或非首次评测不套用首次是否通过的结论。留意服务交付、交互体验、性能质量各 80 与场景覆盖 60 的参考线。");
+ const tips=["查证整份报告及对应版本。","检查登录、授权、文字和服务卡片能否完成请求。","回放用户步骤，检查跳转、交接和交互是否流畅。","检查原子接口的响应、异常和文档质量。","对照头两个核心功能补齐典型场景。","复查该技能的服务、交互和性能，场景覆盖不计入该项。"];
+ low.filter(i=>!onlyTotal||i!==0).forEach(i=>r.add("bad",METRICS[i]+" 距参考线差 "+fmt(MIN[i]-current[i])+" 分",tips[i]));
+ if(phase!=="restore"&&has(current[5])&&!good(5))r.add("warn","这项 SKILL 低于 80","若这是新线上版本的微信评测分，存在单项离场风险。自测分不能确定离场。");
+ if(phase!=="restore"&&!has(current[5]))r.add("note","单项状态未知","未填分数与未做微信评测要分开。请核对新线上版每项 SKILL 是否评测及达标。");
+ if(fall.length)r.add(same?"note":"warn",same?"同条件下分数下降":"只看数字差异，条件待确认",fall.join("，")+"。"+(same?"按原用例回放后定位原因。":"评测环境或用例不同，暂不归因于代码。"));
+ r.title=reuploaded?"待发布版本需要重评":miss.length?"数据不全，暂不下结论":onlyTotal?"四项达线，综合分待核":low.length?"有指标低于参考线":phase!=="restore"&&has(current[5])&&!good(5)?"留意单项技能风险":phase==="restore"?"分值达线，仍需核实发布":phase==="first"?"所选分值达线，查验后台":"四个分项达到参考线，综合与线上状态另核";
+ r.add("note","本次分数记录",METRICS.map((name,i)=>name+" "+(has(prev[i])?prev[i]:"—")+" → "+score(i)).join("　"));
+ return r;
+}
+</script>
+<script>
+const $=id=>document.getElementById(id);
+const add=(p,tag,content,cls="")=>{const n=document.createElement(tag);n.textContent=content;n.className=cls;p.append(n);return n};
+const doc="https://developers.weixin.qq.com/miniprogram/dev/ai/";
+if(location.hostname==="po-et.github.io"&&location.pathname.startsWith("/xiaowei-check/")){
+ const p=$("issue");p.replaceChildren();
+ const a=add(p,"a","GitHub Issues ↗");a.href="https://github.com/po-et/xiaowei-check/issues/new?template=trial.md";a.target="_blank";a.rel="noopener noreferrer";
+}
+const src=[["评测文件说明","instructions-for-evaluation-files.html"],["官方示例 JSON","https://p6ngateway.weixin.qq.com/mmbizwxaskillsvr/static/testcase-example.json"],["评测报告说明","evaluation/report.html"],["上线须知","launch-and-exit/launch-guidelines.html"],["离场须知","launch-and-exit/exit-guidelines.html"],["命令行评测","automatic-cli-evaluation.html"],["更新日志","changelog.html"]];
+src.forEach(([t,path])=>{const a=add($("refs"),"a",t+" ↗");a.target="_blank";a.rel="noopener noreferrer";a.href=path.startsWith("https:")?path:doc+path});
+let mode=0,latest="",readId=0;
+function origin(where,what,own=false){$(where).textContent=what;$(where).className=own?"label mine":"label"}
+function render(r){
+ const panel=$("panel");panel.replaceChildren();$("message").textContent="";
+ add(panel,"div",r.title,"verdict");add(panel,"p",r.desc,"desc");
+ if(r.tiles.length){const t=add(panel,"div","","tiles");r.tiles.forEach(([v,k])=>{const p=add(t,"div","","tile");add(p,"strong",v);add(p,"span",k)})}
+ for(const f of r.flags){const p=add(panel,"div","","flag "+f.type);add(p,"b",f.title);add(p,"span",f.detail)}
+ latest=["Captain · 微信小程序 AI 评测复核 / 规则快照 2026-12-19",$(mode?"scoreOrigin":"origin").textContent,mode?"手工分数对比":"用例静态检查",r.title,r.desc,r.tiles.map(x=>x[1]+" "+x[0]).join(" / "),...r.flags.map(x=>x.title+"\n"+x.detail),"仅供复核，最终状态请到微信公众平台确认。",...Array.from($("refs").children).map(a=>a.textContent+" "+a.href)].join("\n\n");
+}
+function update(){
+ if(!mode){render(inspect($("raw").value,$("kind").value,$("reg").value));return}
+ const read=id=>{const el=$(id);return el.validity.badInput?NaN:el.value===""?null:el.valueAsNumber};
+ const old=METRICS.map((_,i)=>read("old"+i)),now=METRICS.map((_,i)=>read("new"+i));
+ old.forEach((n,i)=>{const v=now[i],delta=Number((v-n).toFixed(3)),d=$("delta"+i);d.textContent=(!Number.isFinite(n)||!Number.isFinite(v))?"—":(delta>0?"+":"")+delta;d.className=d.textContent==="—"?"":delta>0?"up":delta<0?"down":""});
+ render(reviewScores(now,old,$("phase").value,$("comparable").checked,$("reupload").checked))
+}
+function enter(n){mode=n;$("files").hidden=!!n;$("scoring").hidden=!n;[0,1].forEach(i=>$("tab"+i).setAttribute("aria-pressed",String(i===n)));update()}
+[0,1].forEach(i=>$("tab"+i).onclick=()=>enter(i));
+METRICS.forEach((m,i)=>{const row=$("fields");add(row,"span",m);["old","new"].forEach((p,j)=>{const x=add(row,"input","");x.type="number";x.step="any";x.min=0;x.max=100;x.id=p+i;x.placeholder="—";x.setAttribute("aria-label",m+(j?"本次":"上次"));x.oninput=()=>{origin("scoreOrigin","手动录入",true);update()}});add(row,"span","—").id="delta"+i});
+function scores(a,b,phase){
+ const demo=a.length>0;
+ if($("scoreOrigin").textContent==="手动录入"&&Array.from($("fields").querySelectorAll("input")).some(x=>x.value!=="")&&!confirm("这会清空本次手填的分数。需要先下载清单吗？按取消保留，按确定清空。"))return;
+ METRICS.forEach((_,i)=>{for(const [key,arr] of [["old",a],["new",b]]){const e=$(key+i);e.value=arr[i]??"";e.readOnly=demo}});
+ $("readOnly").hidden=!demo;$("phase").value=phase;$("reupload").checked=false;$("comparable").checked=false;origin("scoreOrigin",demo?"虚构演示 · 只读":"空白表格");update()
+}
+$("contrast").onclick=()=>scores([75,78,82,80,58,79],[79,80,82,81,60,82],"first");
+$("skill").onclick=()=>scores([86,84,88,86,84,85],[88,91,88,85,84,76],"restore");
+$("reset").onclick=()=>scores([],[],"first");
+["phase","kind","reg","comparable","reupload"].forEach(id=>$(id).onchange=update);
+$("raw").oninput=()=>{readId++;origin("origin","手动编辑",true);update()};
+$("erase").onclick=()=>{readId++;$("raw").value="";$("pick").value="";origin("origin","等待输入");update()};
+$("demo").onclick=()=>{
+ const samples=["请帮我看周末的展览排期","如果东馆有位置，帮我留两个相邻席位","看看我能取消哪一场预约","离我最近的场馆在哪","成都东站附近有展馆吗","从城西到南馆怎么走","帮我查上一次预约","想看适合亲子的活动","查明天下午的讲座","周三上午十点有讲解吗","我昨天的票还能改到上周吗","我要订负三张票"];
+ const tags=[null,null,null,["location"],["location"],["location"],["unregistered","private_data"],["unregistered","product_service"],["time"],["time"],["negative"],["negative"]];
+ readId++;$("raw").value=JSON.stringify({cases:samples.map((intent,i)=>tags[i]?{intent,tags:tags[i]}:{intent})},null,2);
+ $("kind").value="submit";$("reg").value="unknown";origin("origin","虚构演示");update()
+};
+$("choose").onclick=()=>$("pick").click();
+$("pick").onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;const ticket=++readId;e.target.value="";$("raw").value="";origin("origin","正在读取");update();
+ try{if(f.size>2097152)throw new Error();
+ const value=new TextDecoder("utf-8",{fatal:true}).decode(await f.arrayBuffer());if(ticket!==readId)return;
+ $("raw").value=value;origin("origin","本地文件",true);update()
+ }catch{if(ticket!==readId)return;origin("origin","未读入");update();$("message").textContent="请检查文件权限、UTF-8 编码及 2 MiB 上限。"}
+};
+$("save").onclick=()=>{const url=URL.createObjectURL(new Blob([latest],{type:"text/plain;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download=mode?"Captain-分数复核.txt":"Captain-评测集复核.txt";a.click();setTimeout(()=>URL.revokeObjectURL(url),2500);$("message").textContent="已请求下载。请检查清单后再决定是否分享。"};
+$("reset").click();$("demo").click();
+</script>
+</body></html>
